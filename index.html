@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fb">
+  <title>Folio PDF · Local PDF Editor</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/pdf-lib.js" defer></script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body id="folio-pdf-app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" data-icon="logo"></span><strong>Folio<span> PDF</span></strong></div>
+    <div class="document-title" id="document-title" hidden><span data-icon="file"></span><span id="filename"></span></div>
+    <div class="top-actions">
+      <span class="local"><span data-icon="lock"></span> On this device</span>
+      <button class="button secondary" id="open"><span data-icon="folder"></span><span>Open PDF</span></button>
+      <button class="button primary" id="download" disabled><span data-icon="download"></span><span>Download PDF</span></button>
+    </div>
+    <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+  </header>
+
+  <main class="app-layout">
+    <aside class="sidebar" aria-label="Pages">
+      <div class="side-head"><h2>Pages</h2><span id="page-count">0</span></div>
+      <div class="page-list" id="page-list"></div>
+      <p class="empty-pages" id="empty-pages">Open a PDF to view its pages.</p>
+      <div class="page-actions" id="page-actions" hidden>
+        <button class="icon-button" id="move-up" title="Move page earlier" aria-label="Move page earlier" data-icon="up"></button>
+        <button class="icon-button" id="move-down" title="Move page later" aria-label="Move page later" data-icon="down"></button>
+        <button class="icon-button" id="rotate" title="Rotate page clockwise" aria-label="Rotate page clockwise" data-icon="rotate"></button>
+        <button class="icon-button danger" id="remove-page" title="Delete page" aria-label="Delete page" data-icon="trash"></button>
+      </div>
+    </aside>
+
+    <section class="workspace" aria-label="PDF workspace">
+      <div class="toolbar">
+        <div class="tool-group" id="tools" role="group" aria-label="Editing tools">
+          <button class="tool active" data-tool="select" aria-pressed="true" title="Select (V)"><span data-icon="cursor"></span><span>Select</span></button>
+          <button class="tool" data-tool="text" aria-pressed="false" title="Add text (T)"><span data-icon="text"></span><span>Text</span></button>
+          <button class="tool" data-tool="draw" aria-pressed="false" title="Draw (D)"><span data-icon="pen"></span><span>Draw</span></button>
+          <button class="tool" data-tool="highlight" aria-pressed="false" title="Highlight (H)"><span data-icon="highlight"></span><span>Highlight</span></button>
+          <button class="tool" data-tool="cover" aria-pressed="false" title="Cover (W)"><span data-icon="cover"></span><span>Cover</span></button>
+        </div>
+        <div class="history" role="group" aria-label="History">
+          <button class="icon-button" id="undo" title="Undo (Ctrl+Z)" aria-label="Undo" data-icon="undo" disabled></button>
+          <button class="icon-button" id="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" data-icon="redo" disabled></button>
+        </div>
+      </div>
+      <div class="options" id="options" hidden>
+        <span id="tool-hint"></span>
+        <div class="option-controls">
+          <label id="size-option">Size <input id="size" type="number" min="8" max="96" value="18" aria-label="Text size in points"></label>
+          <label id="color-option">Color <input id="color" type="color" value="#242238" aria-label="Markup color"></label>
+          <button class="button compact secondary" id="edit-mark" hidden>Edit text</button>
+          <button class="button compact secondary danger" id="delete-mark" hidden>Remove markup</button>
+        </div>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="welcome" id="welcome">
+          <div class="paper-art" aria-hidden="true"><div class="paper-back"></div><div class="paper-front"><i></i><i></i><i></i><span>PDF</span></div><span class="art-spark" data-icon="pen"></span></div>
+          <h1>Edit a PDF</h1>
+          <p>Add text, draw, highlight, or rearrange pages. Your PDF stays on this device.</p>
+          <div class="drop-zone" id="drop-zone">
+            <span class="drop-icon" data-icon="upload"></span>
+            <strong>Drop a PDF here</strong>
+            <button class="button primary" id="choose">Choose a PDF</button>
+          </div>
+          <button class="sample-link" id="sample">Try with a sample PDF <span data-icon="arrow-right"></span></button>
+        </div>
+        <div class="paper-wrap" id="paper-wrap" hidden>
+          <div class="paper" id="paper">
+            <canvas id="page-canvas" aria-label="PDF page preview"></canvas>
+            <svg id="overlay" xmlns="http://www.w3.org/2000/svg" aria-label="Page markup"></svg>
+          </div>
+        </div>
+        <div class="drop-overlay" id="drop-overlay" hidden><span data-icon="upload"></span>Drop to open a PDF</div>
+      </div>
+      <footer class="statusbar">
+        <span id="status" role="status">Ready to open a PDF</span>
+        <div class="view-controls" id="view-controls" hidden>
+          <button class="icon-button" id="previous" title="Previous page" aria-label="Previous page" data-icon="left"></button>
+          <span id="page-position"></span>
+          <button class="icon-button" id="next" title="Next page" aria-label="Next page" data-icon="right"></button>
+          <span class="divider"></span>
+          <button class="icon-button" id="zoom-out" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+          <button class="zoom-label" id="zoom-fit" title="Fit to width" aria-label="Fit to width">100%</button>
+          <button class="icon-button" id="zoom-in" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <dialog id="text-dialog">
+    <form id="text-form">
+      <h2 id="text-title">Add text</h2>
+      <label for="text-value">Text to place on the page</label>
+      <textarea id="text-value" rows="4" maxlength="2000" required></textarea>
+      <p id="text-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button secondary" id="cancel-text" type="button">Cancel</button>
+        <button class="button primary" type="submit">Apply text</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

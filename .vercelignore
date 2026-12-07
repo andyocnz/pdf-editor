@@ -1,0 +1,4 @@
+node_modules/
+dist/
+Start PDF Editor.cmd
+server.mjs
