@@ -18,7 +18,7 @@ const toolDetails = {
   highlight: 'Drag over an area to highlight it.',
   cover: 'Drag to cover an area visually. The original content remains in the PDF.',
 };
-const colors = { text: '#242238', draw: '#5944cf', highlight: '#ffdc4a' };
+const colors = { text: '#192435', draw: '#375ae3', highlight: '#ffdc4a' };
 const history = [];
 const future = [];
 let bytes;

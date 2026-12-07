@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7fb">
-  <title>Folio PDF · Local PDF Editor</title>
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="description" content="Edit PDFs in your browser with the PBIWise PDF Editor. Add text, highlight, draw, and organise pages on your device.">
+  <title>PBIWise PDF Editor</title>
+  <link rel="icon" href="/pbiwise-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script src="/vendor/pdf-lib.js" defer></script>
   <script src="/app.js" type="module"></script>
 </head>
-<body id="folio-pdf-app">
+<body id="pbiwise-pdf-app">
   <header class="topbar">
-    <div class="brand"><span class="brand-icon" data-icon="logo"></span><strong>Folio<span> PDF</span></strong></div>
+    <div class="brand">
+      <a href="https://pbiwise.com/" aria-label="PBIWise home"><img src="/pbiwise-logo.svg" alt="PBIWise" width="108" height="33"></a>
+      <span class="brand-product">PDF Editor</span>
+    </div>
     <div class="document-title" id="document-title" hidden><span data-icon="file"></span><span id="filename"></span></div>
     <div class="top-actions">
       <span class="local"><span data-icon="lock"></span> On this device</span>

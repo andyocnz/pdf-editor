@@ -1,6 +1,6 @@
-# Folio PDF
+# PBIWise PDF Editor
 
-Folio PDF is a local browser editor. Documents are processed in the browser. The server listens on the loopback address and serves the interface and PDF libraries.
+Use [PBIWise PDF Editor](https://pdf.pbiwise.com/) online or run it locally. Both versions process documents in your browser. The local server listens on the loopback address and serves the interface and PDF libraries.
 
 ## Start on Windows
 

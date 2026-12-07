@@ -6,7 +6,7 @@ const vendor = new URL('vendor/', output);
 
 await mkdir(vendor, { recursive: true });
 await Promise.all([
-  ...['index.html', 'styles.css', 'icons.js', 'app.js', 'pdf.js']
+  ...['index.html', 'styles.css', 'icons.js', 'app.js', 'pdf.js', 'pbiwise-logo.svg', 'pbiwise-icon.svg']
     .map((file) => copyFile(new URL(file, root), new URL(file, output))),
   ...['pdf.mjs', 'pdf.worker.mjs']
     .map((file) => copyFile(new URL(`node_modules/pdfjs-dist/build/${file}`, root), new URL(file, vendor))),

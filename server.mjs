@@ -8,6 +8,8 @@ const files = new Map([
   ['/app.js', 'app.js'],
   ['/pdf.js', 'pdf.js'],
   ['/icons.js', 'icons.js'],
+  ['/pbiwise-logo.svg', 'pbiwise-logo.svg'],
+  ['/pbiwise-icon.svg', 'pbiwise-icon.svg'],
   ['/vendor/pdf.mjs', 'node_modules/pdfjs-dist/build/pdf.mjs'],
   ['/vendor/pdf.worker.mjs', 'node_modules/pdfjs-dist/build/pdf.worker.mjs'],
   ['/vendor/pdf-lib.js', 'node_modules/pdf-lib/dist/pdf-lib.min.js'],
@@ -15,7 +17,7 @@ const files = new Map([
 const asset = /^\/vendor\/(cmaps|standard_fonts|wasm)\/[\w.-]+$/;
 const types = {
   html: 'text/html', css: 'text/css', js: 'text/javascript',
-  mjs: 'text/javascript', wasm: 'application/wasm',
+  mjs: 'text/javascript', svg: 'image/svg+xml', wasm: 'application/wasm',
 };
 const port = Number(process.env.PDF_EDITOR_PORT || 4173);
 const base = `http://127.0.0.1:${port}`;
@@ -52,12 +54,12 @@ const server = createServer(async (request, response) => {
 server.on('error', async (error) => {
   if (error.code === 'EADDRINUSE' && process.argv.includes('--open')) {
     const response = await fetch(base, { signal: AbortSignal.timeout(1500) }).catch(() => null);
-    if (response?.ok && (await response.text()).includes('id="folio-pdf-app"')) {
+    if (response?.ok && (await response.text()).includes('id="pbiwise-pdf-app"')) {
       openBrowser();
       return;
     }
   }
-  console.error(`Unable to start Folio PDF on port ${port}. ${error.message}`);
+  console.error(`Unable to start PBIWise PDF Editor on port ${port}. ${error.message}`);
   process.exitCode = 1;
 });
 
@@ -68,6 +70,6 @@ function openBrowser() {
 }
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`Folio PDF is running at ${base}`);
+  console.log(`PBIWise PDF Editor is running at ${base}`);
   if (process.argv.includes('--open')) openBrowser();
 });

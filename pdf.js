@@ -124,7 +124,7 @@ export async function samplePdf() {
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const ink = rgb(0.11, 0.10, 0.18);
   const muted = rgb(0.36, 0.34, 0.46);
-  const accent = rgb(0.34, 0.24, 0.78);
+  const accent = rgb(0.22, 0.35, 0.89);
   const paper = [540, 680];
   const page = doc.addPage(paper);
   page.drawRectangle({ x: 0, y: 670, width: 540, height: 10, color: accent });
