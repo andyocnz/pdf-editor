@@ -16,9 +16,10 @@ const files = new Map([
 ]);
 const asset = /^\/vendor\/(cmaps|standard_fonts|wasm)\/[\w.-]+$/;
 const pageTool = /^\/page-tools\/(?:merge\/|extract\/|(?:page-tools|pdf-worker)\.js|page-tools\.css)$/;
+const brandAsset = /^\/brand\/(?:brand\.css|plus-jakarta-sans-latin(?:-ext)?\.woff2|OFL\.txt)$/;
 const types = {
   html: 'text/html', css: 'text/css', js: 'text/javascript',
-  mjs: 'text/javascript', svg: 'image/svg+xml', wasm: 'application/wasm',
+  mjs: 'text/javascript', svg: 'image/svg+xml', wasm: 'application/wasm', woff2: 'font/woff2', txt: 'text/plain',
 };
 const port = Number(process.env.PDF_EDITOR_PORT || 4173);
 const base = `http://127.0.0.1:${port}`;
@@ -30,7 +31,7 @@ const headers = {
 
 const server = createServer(async (request, response) => {
   const pathname = request.url?.split('?')[0];
-  const file = files.get(pathname) ?? (pageTool.test(pathname)
+  const file = files.get(pathname) ?? (pageTool.test(pathname) || brandAsset.test(pathname)
     ? pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '')
     : asset.test(pathname) ? `node_modules/pdfjs-dist/${pathname.slice('/vendor/'.length)}` : null);
   if (request.headers.host !== `127.0.0.1:${port}` && request.headers.host !== `localhost:${port}`) {

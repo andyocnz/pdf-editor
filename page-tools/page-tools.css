@@ -1,12 +1,13 @@
 body.page-tool { min-height: 100dvh; height: auto; overflow: visible; }
-.page-tool .editor-link { margin-left: auto; }
+.page-tool .editor-link { margin-left: auto; color: var(--brand-text); font-size: .875rem; font-weight: 600; text-decoration: none; }
+.page-tool .editor-link:hover { color: var(--accent-dark); }
 .page-tool main { width: min(100% - 32px, 660px); margin: 40px auto; }
 .page-tool h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.5rem); }
 .page-tool p { color: var(--muted); line-height: 1.5; }
 .page-tool a { color: var(--accent-dark); }
-.page-tool form { display: grid; gap: 12px; padding: clamp(14px, 4vw, 24px); border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.page-tool form { display: grid; gap: 12px; padding: clamp(14px, 4vw, 24px); border: 1px solid var(--line); border-radius: var(--brand-card-radius); background: #fff; }
 .page-tool form label { font-weight: 650; }
-.page-tool form input, .page-tool form select { width: 100%; min-width: 0; padding: 9px; border: 1px solid #aab8cf; border-radius: 6px; background: white; color: inherit; }
+.page-tool form input, .page-tool form select { width: 100%; min-width: 0; padding: 9px; border: 1px solid #a2adbb; border-radius: 10px; background: white; color: inherit; }
 .page-tool form button[type="submit"] { justify-self: start; }
 .page-tool ol { margin: 0; padding-left: 24px; }
 .page-tool ol:empty { display: none; }
