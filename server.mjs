@@ -15,6 +15,7 @@ const files = new Map([
   ['/vendor/pdf-lib.js', 'node_modules/pdf-lib/dist/pdf-lib.min.js'],
 ]);
 const asset = /^\/vendor\/(cmaps|standard_fonts|wasm)\/[\w.-]+$/;
+const pageTool = /^\/page-tools\/(?:merge\/|extract\/|(?:page-tools|pdf-worker)\.js|page-tools\.css)$/;
 const types = {
   html: 'text/html', css: 'text/css', js: 'text/javascript',
   mjs: 'text/javascript', svg: 'image/svg+xml', wasm: 'application/wasm',
@@ -29,8 +30,9 @@ const headers = {
 
 const server = createServer(async (request, response) => {
   const pathname = request.url?.split('?')[0];
-  const file = files.get(pathname) ??
-    (asset.test(pathname) ? `node_modules/pdfjs-dist/${pathname.slice('/vendor/'.length)}` : null);
+  const file = files.get(pathname) ?? (pageTool.test(pathname)
+    ? pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : '')
+    : asset.test(pathname) ? `node_modules/pdfjs-dist/${pathname.slice('/vendor/'.length)}` : null);
   if (request.headers.host !== `127.0.0.1:${port}` && request.headers.host !== `localhost:${port}`) {
     response.writeHead(403, headers).end();
     return;

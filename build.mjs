@@ -13,4 +13,5 @@ await Promise.all([
   copyFile(new URL('node_modules/pdf-lib/dist/pdf-lib.min.js', root), new URL('pdf-lib.js', vendor)),
   ...['cmaps', 'standard_fonts', 'wasm']
     .map((folder) => cp(new URL(`node_modules/pdfjs-dist/${folder}`, root), new URL(folder, vendor), { recursive: true })),
+  cp(new URL('page-tools/', root), new URL('page-tools/', output), { recursive: true }),
 ]);

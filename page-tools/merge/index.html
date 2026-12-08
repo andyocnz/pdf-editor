@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Merge PDF, JPG and PNG files into one PDF for free. Order pages and combine files in your browser without uploading them.">
+  <link rel="canonical" href="https://pdf.pbiwise.com/page-tools/merge/">
+  <link rel="icon" href="/pbiwise-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/page-tools/page-tools.css">
+  <script src="/page-tools/page-tools.js" defer></script>
+  <title>Merge PDFs and Photos Online | PBIWise</title>
+</head>
+<body class="page-tool" data-mode="merge">
+  <header class="topbar">
+    <div class="brand"><a href="https://pbiwise.com/" aria-label="PBIWise home"><img src="/pbiwise-logo.svg" alt="" width="108" height="33"></a><span class="brand-product">PDF Tools</span></div>
+    <a class="editor-link" href="/">PDF Editor</a>
+  </header>
+  <main>
+    <h1>Merge PDFs and photos</h1>
+    <p>Combine PDFs, JPGs and PNGs into one PDF. Your files stay on your device.</p>
+    <form id="page-form">
+      <label for="files">Add files</label>
+      <input id="files" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple>
+      <ol id="file-order" aria-label="File order"></ol>
+      <label for="paper">Paper size for photos</label>
+      <select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select>
+      <button class="button primary" type="submit" disabled>Merge and download PDF</button>
+      <p id="status" role="status">Choose at least two files. Up to 50 MB total and 500 pages.</p>
+    </form>
+    <p class="tool-note">Use unlocked PDFs. Interactive forms and digitally signed PDFs are outside this tool's workflow.</p>
+    <a href="/page-tools/extract/">Extract pages from a PDF</a>
+  </main>
+</body>
+</html>
